@@ -55,6 +55,51 @@ const CATEGORIES = [
   "Product Updates",
 ];
 
+function compressImage(file: File, maxDim = 1920, quality = 0.85): Promise<File> {
+  return new Promise((resolve) => {
+    if (file.type === "image/gif" || file.type === "image/svg+xml") {
+      return resolve(file);
+    }
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      let { width, height } = img;
+      if (width > maxDim || height > maxDim) {
+        if (width > height) {
+          height = Math.round((height * maxDim) / width);
+          width = maxDim;
+        } else {
+          width = Math.round((width * maxDim) / height);
+          height = maxDim;
+        }
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return resolve(file);
+      ctx.drawImage(img, 0, 0, width, height);
+      canvas.toBlob(
+        (blob) => {
+          if (!blob) return resolve(file);
+          const compressed = new File([blob], file.name.replace(/\.[^/.]+$/, ".jpg"), {
+            type: "image/jpeg",
+          });
+          resolve(compressed);
+        },
+        "image/jpeg",
+        quality,
+      );
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      resolve(file);
+    };
+    img.src = url;
+  });
+}
+
 export default function BlogManager({
   initialTab = "posts",
   blogs,
@@ -99,13 +144,30 @@ export default function BlogManager({
     if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
-  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      if (file.size > 10 * 1024 * 1024) {
-        alert("Image size should be less than 10MB");
-        return;
+    if (!file) return;
+
+    if (file.size > 25 * 1024 * 1024) {
+      alert("Image size should be less than 25MB");
+      return;
+    }
+
+    try {
+      // Compress client-side to keep form submission lightweight and fast
+      const compressed = await compressImage(file, 1920, 0.85);
+      if (fileInputRef.current) {
+        try {
+          const dt = new DataTransfer();
+          dt.items.add(compressed);
+          fileInputRef.current.files = dt.files;
+        } catch {
+          // ignore if DataTransfer unsupported
+        }
       }
+      const previewUrl = URL.createObjectURL(compressed);
+      setCoverPreview(previewUrl);
+    } catch {
       const previewUrl = URL.createObjectURL(file);
       setCoverPreview(previewUrl);
     }

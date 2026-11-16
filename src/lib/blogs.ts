@@ -221,19 +221,29 @@ export function blogImageSrc(url: string | null | undefined): string {
     return `${currentBackend}${trimmed}`;
   }
 
-  // If it points to Railway production backend while running locally against localhost:5001
-  if (
-    currentBackend.includes("localhost") ||
-    currentBackend.includes("127.0.0.1")
-  ) {
-    if (trimmed.includes("newdatingappbackend-production.up.railway.app")) {
-      try {
-        const parsed = new URL(trimmed);
-        return `${currentBackend}${parsed.pathname}${parsed.search}`;
-      } catch {
-        // ignore
+  // If it's an absolute URL
+  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+    const isLocalBackend =
+      currentBackend.includes("localhost") ||
+      currentBackend.includes("127.0.0.1");
+
+    // If current backend is in production, but saved URL points to localhost/127.0.0.1
+    // rewrite it to the production backend so it loads for users worldwide.
+    if (!isLocalBackend && (trimmed.includes("localhost") || trimmed.includes("127.0.0.1"))) {
+      const mediaIdx = trimmed.indexOf("/media/");
+      if (mediaIdx !== -1) {
+        return `${currentBackend}${trimmed.substring(mediaIdx)}`;
       }
     }
+
+    // Otherwise, keep the original absolute URL (e.g. Railway or Vercel Blob),
+    // which guarantees it loads properly across both local dev and production.
+    return trimmed;
+  }
+
+  // Fallback for relative paths without leading slash
+  if (trimmed.startsWith("media/")) {
+    return `${currentBackend}/${trimmed}`;
   }
 
   return trimmed;
