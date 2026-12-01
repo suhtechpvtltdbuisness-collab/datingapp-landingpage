@@ -1,7 +1,8 @@
 import Link from "next/link";
 import TrackedLink from "./TrackedLink";
 import CookieSettingsButton from "./CookieSettingsButton";
-import { company, copyrightLine } from "@/lib/company";
+import { SocialButtons } from "./SocialLinks";
+import { company, copyrightLine, socialLinks } from "@/lib/company";
 
 const links = [
   { label: "About", href: "/about" },
@@ -17,7 +18,10 @@ export default function LegalFooter() {
   return (
     <footer className="bg-brand-bg px-4 pb-10 pt-4 sm:px-6">
       <div className="mx-auto flex max-w-3xl flex-col gap-3 border-t border-brand-magenta/10 pt-6 text-xs text-brand-ink-soft sm:flex-row sm:items-center sm:justify-between">
-        <p>{copyrightLine}</p>
+        <div className="flex shrink-0 flex-col gap-3">
+          <SocialButtons urls={socialLinks} />
+          <p>{copyrightLine}</p>
+        </div>
         <nav aria-label="Legal" className="flex flex-wrap gap-x-4 gap-y-1">
           {links.map((l) => (
             <Link key={l.href} href={l.href} className="hover:text-brand-magenta">

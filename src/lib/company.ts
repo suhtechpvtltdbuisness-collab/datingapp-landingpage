@@ -28,7 +28,8 @@ export const socialLinks = {
   instagram: "https://www.instagram.com/velloradatingapp/" as string | null,
   facebook: "https://www.facebook.com/people/Vellora/61595252135094/" as string | null,
   youtube: null as string | null, // TODO
-  x: null as string | null, // TODO
+  x: "https://x.com/vellorapp" as string | null,
+  telegram: "https://t.me/velloradatingapp" as string | null,
 };
 
 export const copyrightLine = `© 2026 ${company.legalName}. All rights reserved.`;

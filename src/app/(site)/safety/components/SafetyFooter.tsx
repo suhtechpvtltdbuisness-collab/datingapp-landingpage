@@ -3,6 +3,7 @@ import DownloadCtaBar from "./DownloadCtaBar";
 import BrandLogo from "./BrandLogo";
 import TrackedLink from "./TrackedLink";
 import CookieSettingsButton from "./CookieSettingsButton";
+import { SocialCards } from "./SocialLinks";
 import type { AnalyticsEvent } from "@/lib/analytics";
 import { brand } from "../theme";
 import {
@@ -51,6 +52,7 @@ export default function SafetyFooter({ company, storeLinks }: Props) {
   const fbUrl = company?.facebook || defaultSocialLinks.facebook;
   const ytUrl = company?.youtube || defaultSocialLinks.youtube;
   const xUrl = company?.x || defaultSocialLinks.x;
+  const telegramUrl = defaultSocialLinks.telegram;
 
   const socials = [
     igUrl && { label: "Instagram", href: igUrl, Icon: Instagram },
@@ -104,6 +106,11 @@ export default function SafetyFooter({ company, storeLinks }: Props) {
     <footer className="pb-10 pt-8">
       <DownloadCtaBar />
       <div className="mx-auto mt-10 max-w-6xl sm:mt-16 px-4 sm:px-6">
+        <div className="mb-12">
+          <SocialCards
+            urls={{ instagram: igUrl, youtube: ytUrl, x: xUrl, telegram: telegramUrl }}
+          />
+        </div>
         <div className="grid gap-10 md:grid-cols-[1.2fr_2fr]">
           <div>
             <BrandLogo size="lg" withTagline />
