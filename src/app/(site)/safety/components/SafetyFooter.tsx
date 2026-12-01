@@ -1,9 +1,9 @@
-import { Heart, Users, MessageSquare, User, Instagram, Facebook, Youtube, Twitter } from "lucide-react";
+import { Heart, Users, MessageSquare, User, Instagram, Facebook, Youtube, Twitter, Send } from "lucide-react";
 import DownloadCtaBar from "./DownloadCtaBar";
 import BrandLogo from "./BrandLogo";
 import TrackedLink from "./TrackedLink";
 import CookieSettingsButton from "./CookieSettingsButton";
-import { SocialCards } from "./SocialLinks";
+// import { SocialCards } from "./SocialLinks"; // "Stay in the loop" section, hidden for now
 import type { AnalyticsEvent } from "@/lib/analytics";
 import { brand } from "../theme";
 import {
@@ -59,6 +59,7 @@ export default function SafetyFooter({ company, storeLinks }: Props) {
     fbUrl && { label: "Facebook", href: fbUrl, Icon: Facebook },
     ytUrl && { label: "YouTube", href: ytUrl, Icon: Youtube },
     xUrl && { label: "X", href: xUrl, Icon: Twitter },
+    telegramUrl && { label: "Telegram", href: telegramUrl, Icon: Send },
   ].filter(Boolean) as { label: string; href: string; Icon: typeof Instagram }[];
 
   const groups: { title: string; links: FooterLink[] }[] = [
@@ -106,11 +107,13 @@ export default function SafetyFooter({ company, storeLinks }: Props) {
     <footer className="pb-10 pt-8">
       <DownloadCtaBar />
       <div className="mx-auto mt-10 max-w-6xl sm:mt-16 px-4 sm:px-6">
+        {/* "Stay in the loop" section, hidden for now. Restore the SocialCards import too.
         <div className="mb-12">
           <SocialCards
             urls={{ instagram: igUrl, youtube: ytUrl, x: xUrl, telegram: telegramUrl }}
           />
         </div>
+        */}
         <div className="grid gap-10 md:grid-cols-[1.2fr_2fr]">
           <div>
             <BrandLogo size="lg" withTagline />
