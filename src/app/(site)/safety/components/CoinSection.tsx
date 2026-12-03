@@ -49,11 +49,11 @@ export default function CoinSection() {
               ) : null,
             )}
           </div>
-          {/* <p className="mt-6 text-xs leading-relaxed text-white/60">
+          <p className="mt-6 text-xs leading-relaxed text-white/60">
             Crypto assets are unregulated and high risk, and you could lose all your money. Nothing here is
             financial advice or an offer to sell. Never send money or crypto to anyone who contacts you claiming
             to represent Vellora.
-          </p> */}
+          </p>
         </div> 
       </div>
     </section>
