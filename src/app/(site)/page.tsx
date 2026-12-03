@@ -4,6 +4,7 @@ import SafetyFeatureGrid from "./safety/components/SafetyFeatureGrid";
 import SafetyHandbookBanner from "./safety/components/SafetyHandbookBanner";
 import CampaignCarousel from "./safety/components/CampaignCarousel";
 import PlansSection from "./safety/components/PlansSection";
+import CoinSection from "./safety/components/CoinSection";
 import FaqSection from "./safety/components/FaqSection";
 import SafetyFooter from "./safety/components/SafetyFooter";
 import JsonLd from "./JsonLd";
@@ -37,6 +38,7 @@ export default async function HomePage() {
         <SafetyHandbookBanner handbook={content.handbook} />
         <CampaignCarousel campaigns={content.campaigns} />
         <PlansSection plansHeader={content.plansHeader} plans={plans} />
+        <CoinSection />
         <FaqSection faqs={content.faqs} />
       </main>
       <SafetyFooter company={content.company} storeLinks={content.hero} />
