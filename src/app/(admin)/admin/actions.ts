@@ -497,3 +497,25 @@ export async function changePassword(formData: FormData) {
   );
   redirect("/admin/settings");
 }
+
+// ------------------------------------------------------------------ calls (ZEGOCLOUD)
+export async function saveCallSettings(formData: FormData) {
+  await requireAdmin();
+  const text = (name: string) => String(formData.get(name) ?? "").trim();
+  await perform(
+    api("/call-settings", {
+      method: "PUT",
+      body: {
+        enabled: formData.get("enabled") === "on",
+        voiceEnabled: formData.get("voiceEnabled") === "on",
+        videoEnabled: formData.get("videoEnabled") === "on",
+        appId: text("appId"),
+        serverSecret: text("serverSecret"),
+        appSign: text("appSign"),
+        callbackSecret: text("callbackSecret"),
+      },
+    }),
+    "Call settings saved.",
+  );
+  redirect("/admin/calls");
+}

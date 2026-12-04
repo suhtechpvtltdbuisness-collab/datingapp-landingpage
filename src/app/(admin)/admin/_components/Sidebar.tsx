@@ -14,6 +14,7 @@ import {
   Globe,
   Settings,
   LogOut,
+  PhoneCall,
 } from "lucide-react";
 import { cx } from "./ui";
 import type { AdminSession } from "@/lib/admin/types";
@@ -30,6 +31,7 @@ const items = [
   { href: "/admin/website", label: "Website CMS", icon: Globe, match: (p: string) => p.startsWith("/admin/website") },
   { href: "/admin/reports", label: "Reports", icon: ShieldAlert, match: (p: string) => p.startsWith("/admin/reports") },
   { href: "/admin/matches", label: "Matches", icon: HeartHandshake, match: (p: string) => p.startsWith("/admin/matches") },
+  { href: "/admin/calls", label: "Calls", icon: PhoneCall, match: (p: string) => p.startsWith("/admin/calls") },
   { href: "/admin/settings", label: "Settings", icon: Settings, match: (p: string) => p.startsWith("/admin/settings") },
 ];
 
