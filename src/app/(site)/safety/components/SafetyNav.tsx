@@ -29,7 +29,7 @@ export default function SafetyNav() {
           <SiteLogo />
         </a>
 
-        <ul className="hidden items-center gap-4 lg:flex xl:gap-6">
+        <ul className="hidden items-center gap-3 lg:flex xl:gap-6">
           {navLinks.map((l) => (
             <li key={l.label}>
               <a href={l.href} className={`whitespace-nowrap rounded text-xs font-medium text-v-ink transition-colors hover:text-v-pink ${focusRing}`}>

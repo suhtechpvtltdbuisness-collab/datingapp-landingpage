@@ -259,3 +259,16 @@ html[data-consent-set] [data-cookie-banner]:not([data-reopened]) { display: none
   color: inherit;
 }
 
+
+/* Public blog pages: point the rich-content colours at the landing theme tokens. */
+.blog-theme {
+  --brand-ink: var(--v-ink);
+  --brand-ink-soft: var(--v-muted);
+  --brand-magenta: var(--v-pink);
+  --brand-pink: var(--v-pink);
+}
+/* Authors' inline colours are picked on a white editor, so ignore them in dark mode. */
+html[data-theme="dark"] .blog-theme .blog-content [style] {
+  color: inherit !important;
+  background-color: transparent !important;
+}

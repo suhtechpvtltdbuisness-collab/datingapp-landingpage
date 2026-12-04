@@ -75,30 +75,30 @@ export default function CommentSection({ slug, comments }: Props) {
   };
 
   return (
-    <section className="mt-14 border-t border-brand-magenta/15 pt-10">
+    <section className="mt-14 border-t border-v-line pt-10">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <MessageSquare className="h-5 w-5 text-brand-magenta" />
-          <h3 className="font-display text-2xl font-bold text-brand-ink">
+          <MessageSquare className="h-5 w-5 text-v-pink" />
+          <h3 className="font-serif text-2xl font-bold text-v-ink">
             Reader Discussion ({comments.length})
           </h3>
         </div>
       </div>
 
       {/* Moderation notice */}
-      <div className="mt-4 flex items-center gap-2 rounded-2xl bg-brand-pink/5 border border-brand-pink/15 px-4 py-2.5 text-xs text-brand-ink-soft">
-        <ShieldCheck className="h-4 w-4 text-brand-pink shrink-0" />
+      <div className="mt-4 flex items-center gap-2 rounded-2xl bg-v-soft border border-v-line px-4 py-2.5 text-xs text-v-muted">
+        <ShieldCheck className="h-4 w-4 text-v-pink shrink-0" />
         <span>
           To maintain a respectful community, all reader comments are reviewed before appearing publicly.
         </span>
       </div>
 
       {/* Comment submission form */}
-      <div className="mt-6 rounded-card bg-brand-bg/60 p-6 sm:p-8 border border-brand-magenta/10">
-        <h4 className="font-display text-lg font-bold text-brand-ink">
+      <div className="mt-6 rounded-card bg-v-soft p-6 sm:p-8 border border-v-line">
+        <h4 className="font-serif text-lg font-bold text-v-ink">
           Leave a Comment
         </h4>
-        <p className="mt-1 text-xs sm:text-sm text-brand-ink-soft">
+        <p className="mt-1 text-xs sm:text-sm text-v-muted">
           Your email address will remain strictly confidential and will never be published.
         </p>
 
@@ -122,8 +122,8 @@ export default function CommentSection({ slug, comments }: Props) {
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-semibold text-brand-ink">
-                Your Name <span className="text-brand-pink">*</span>
+              <label className="block text-xs font-semibold text-v-ink">
+                Your Name <span className="text-v-pink">*</span>
               </label>
               <input
                 type="text"
@@ -131,13 +131,13 @@ export default function CommentSection({ slug, comments }: Props) {
                 value={authorName}
                 onChange={(e) => setAuthorName(e.target.value)}
                 placeholder="e.g. Priya Sharma"
-                className="mt-1 w-full rounded-xl border border-brand-magenta/20 bg-white px-3.5 py-2.5 text-sm text-brand-ink placeholder:text-gray-400 focus:border-brand-magenta focus:outline-none focus:ring-1 focus:ring-brand-magenta"
+                className="mt-1 w-full rounded-xl border border-v-line bg-v-card px-3.5 py-2.5 text-sm text-v-ink placeholder:text-v-muted focus:border-v-pink focus:outline-none focus:ring-1 focus:ring-v-pink"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-brand-ink">
-                Email Address <span className="text-brand-pink">*</span>
+              <label className="block text-xs font-semibold text-v-ink">
+                Email Address <span className="text-v-pink">*</span>
               </label>
               <input
                 type="email"
@@ -145,14 +145,14 @@ export default function CommentSection({ slug, comments }: Props) {
                 value={authorEmail}
                 onChange={(e) => setAuthorEmail(e.target.value)}
                 placeholder="priya@example.com"
-                className="mt-1 w-full rounded-xl border border-brand-magenta/20 bg-white px-3.5 py-2.5 text-sm text-brand-ink placeholder:text-gray-400 focus:border-brand-magenta focus:outline-none focus:ring-1 focus:ring-brand-magenta"
+                className="mt-1 w-full rounded-xl border border-v-line bg-v-card px-3.5 py-2.5 text-sm text-v-ink placeholder:text-v-muted focus:border-v-pink focus:outline-none focus:ring-1 focus:ring-v-pink"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-brand-ink">
-              Your Comment <span className="text-brand-pink">*</span>
+            <label className="block text-xs font-semibold text-v-ink">
+              Your Comment <span className="text-v-pink">*</span>
             </label>
             <textarea
               required
@@ -160,7 +160,7 @@ export default function CommentSection({ slug, comments }: Props) {
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder="Share your perspective or feedback..."
-              className="mt-1 w-full rounded-xl border border-brand-magenta/20 bg-white p-3.5 text-sm text-brand-ink placeholder:text-gray-400 focus:border-brand-magenta focus:outline-none focus:ring-1 focus:ring-brand-magenta"
+              className="mt-1 w-full rounded-xl border border-v-line bg-v-card p-3.5 text-sm text-v-ink placeholder:text-v-muted focus:border-v-pink focus:outline-none focus:ring-1 focus:ring-v-pink"
             />
           </div>
 
@@ -168,7 +168,7 @@ export default function CommentSection({ slug, comments }: Props) {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-pink to-brand-magenta px-6 py-2.5 text-xs font-bold text-white shadow-sm hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-v-pink px-6 py-2.5 text-xs font-bold text-v-on-pink shadow-sm hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Send className="h-3.5 w-3.5" />
               <span>{isSubmitting ? "Submitting..." : "Submit Comment"}</span>
@@ -180,11 +180,11 @@ export default function CommentSection({ slug, comments }: Props) {
       {/* Approved Comments List */}
       <div className="mt-8 space-y-4">
         {comments.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-brand-magenta/20 bg-white/50 p-8 text-center">
-            <p className="text-sm font-semibold text-brand-ink">
+          <div className="rounded-2xl border border-dashed border-v-line bg-v-card p-8 text-center">
+            <p className="text-sm font-semibold text-v-ink">
               No approved comments yet.
             </p>
-            <p className="mt-1 text-xs text-brand-ink-soft">
+            <p className="mt-1 text-xs text-v-muted">
               Be the first to share your thoughts on this story!
             </p>
           </div>
@@ -192,18 +192,18 @@ export default function CommentSection({ slug, comments }: Props) {
           comments.map((comment) => (
             <div
               key={comment.id}
-              className="rounded-2xl bg-white p-5 sm:p-6 shadow-sm border border-brand-magenta/10"
+              className="rounded-2xl bg-v-card p-5 sm:p-6 shadow-sm border border-v-line"
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-pink/15 font-bold text-xs text-brand-magenta">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-v-soft font-bold text-xs text-v-pink">
                     {comment.authorName.charAt(0).toUpperCase()}
                   </div>
                   <div>
-                    <h5 className="text-sm font-bold text-brand-ink">
+                    <h5 className="text-sm font-bold text-v-ink">
                       {comment.authorName}
                     </h5>
-                    <div className="flex items-center gap-1 text-[11px] text-brand-ink-soft" suppressHydrationWarning>
+                    <div className="flex items-center gap-1 text-[11px] text-v-muted" suppressHydrationWarning>
                       <Clock className="h-3 w-3" />
                       <span suppressHydrationWarning>
                         {formatBlogDate(comment.createdAt)}
@@ -213,7 +213,7 @@ export default function CommentSection({ slug, comments }: Props) {
                 </div>
               </div>
 
-              <div className="mt-3.5 text-sm text-brand-ink leading-relaxed break-words whitespace-pre-wrap">
+              <div className="mt-3.5 text-sm text-v-ink leading-relaxed break-words whitespace-pre-wrap">
                 {comment.content}
               </div>
             </div>

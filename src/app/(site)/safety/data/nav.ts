@@ -4,5 +4,6 @@ export const navLinks = [
   { label: "Safety", href: "/#handbook" },
   { label: "Stories", href: "/#community" },
   { label: "Premium", href: "/#plans" },
+  { label: "Blog", href: "/blogs" },
   { label: "About", href: "/about" },
 ];

@@ -3,7 +3,6 @@ import { navLinks } from "../data/nav";
 import { storeLinks } from "@/lib/company";
 
 const extra = [
-  { label: "Blog", href: "/blogs" },
   { label: "Support & FAQ", href: "/#faq" },
   { label: "Log In", href: "/admin" },
 ];
