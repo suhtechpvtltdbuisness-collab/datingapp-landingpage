@@ -1,10 +1,11 @@
 import SafetyNav from "./safety/components/SafetyNav";
 import SafetyHero from "./safety/components/SafetyHero";
+import TrustStrip from "./safety/components/TrustStrip";
+import CoinSection from "./safety/components/CoinSection";
 import SafetyFeatureGrid from "./safety/components/SafetyFeatureGrid";
 import SafetyHandbookBanner from "./safety/components/SafetyHandbookBanner";
 import CampaignCarousel from "./safety/components/CampaignCarousel";
 import PlansSection from "./safety/components/PlansSection";
-import CoinSection from "./safety/components/CoinSection";
 import FaqSection from "./safety/components/FaqSection";
 import SafetyFooter from "./safety/components/SafetyFooter";
 import JsonLd from "./JsonLd";
@@ -32,13 +33,14 @@ export default async function HomePage() {
     <>
       <JsonLd data={[organizationJsonLd({ sameAs: [content.company.instagram, content.company.youtube, content.company.x] }), websiteJsonLd()]} />
       <SafetyNav />
-      <main>
+      <main className="bg-v-bg">
         <SafetyHero hero={content.hero} />
+        <TrustStrip />
         <SafetyFeatureGrid features={content.features} />
         <SafetyHandbookBanner handbook={content.handbook} />
         <CampaignCarousel campaigns={content.campaigns} />
         <PlansSection plansHeader={content.plansHeader} plans={plans} />
-        <CoinSection />
+        <CoinSection xUrl={content.company.x} />
         <FaqSection faqs={content.faqs} />
       </main>
       <SafetyFooter company={content.company} storeLinks={content.hero} />

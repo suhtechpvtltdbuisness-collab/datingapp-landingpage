@@ -1,17 +1,25 @@
 "use client";
 import { useState } from "react";
 import FaqAccordionItem from "./FaqAccordionItem";
-import SectionHeading from "./SectionHeading";
+import { container, eyebrow, heading } from "./ui";
 import { faqs as defaultFaqs, type Faq } from "../data/faqs";
 
 export default function FaqSection({ faqs: propFaqs }: { faqs?: Faq[] }) {
   const faqs = propFaqs && propFaqs.length > 0 ? propFaqs : defaultFaqs;
   const [openId, setOpenId] = useState<string | null>(faqs[0]?.id ?? null);
   return (
-    <section id="faq" aria-labelledby="faq-title" className="scroll-mt-20 px-4 py-10 sm:py-14 lg:py-20 sm:px-6">
-      <div className="mx-auto grid max-w-6xl gap-7 sm:gap-10 lg:grid-cols-[1fr_1.4fr]">
-        <SectionHeading id="faq-title" eyebrow="Questions" title="Good questions, honest answers" subtitle="Can't find what you're looking for? Contact support in the app under Profile → Help." />
-        <ul className="space-y-3">
+    <section id="faq" aria-labelledby="faq-title" className="scroll-mt-20">
+      <div className={`${container} grid gap-8 py-12 lg:grid-cols-[384px_minmax(0,1fr)] lg:gap-6`}>
+        <div>
+          <p className={eyebrow}>Let&rsquo;s clear things up</p>
+          <h2 id="faq-title" className={`mt-5 ${heading} lg:!text-[40px] lg:!leading-[46px]`}>
+            Good Questions,<br />Honest Answers
+          </h2>
+          <p className="mt-5 text-[13px] leading-5 text-v-muted">
+            A little clarity goes a long way.<br />Need a hand? Visit Profile → Help in the app.
+          </p>
+        </div>
+        <ul className="space-y-2">
           {faqs.map((f) => (
             <FaqAccordionItem key={f.id} faq={f} open={openId === f.id} onToggle={() => setOpenId(openId === f.id ? null : f.id)} />
           ))}

@@ -1,51 +1,33 @@
-"use client";
 import Image from "next/image";
-import { m } from "framer-motion";
-import { BookHeart, ArrowRight } from "lucide-react";
-import MagneticButton from "./MagneticButton";
 import EmergencyNotice from "./EmergencyNotice";
-import { useScrollReveal } from "../hooks/useScrollReveal";
-import { EASE } from "../theme";
+import { ArrowLink, container, eyebrow } from "./ui";
+import { brand } from "../theme";
 import type { SiteHandbook } from "@/lib/siteContent";
 
 export default function SafetyHandbookBanner({ handbook }: { handbook?: SiteHandbook }) {
-  const { ref, visible } = useScrollReveal<HTMLDivElement>();
-  const title = handbook?.title || "The Safe Dating Handbook";
-  const description =
-    handbook?.description ||
-    "A short, friendly guide to meeting someone new: public places, your own ride home, trusting your gut, and what to do when something feels off.";
-  const ctaText = handbook?.ctaText || "Read the handbook";
+  const title = handbook?.title || "Safety Handbook";
+  const description = handbook?.description || "Practical guidance on meeting online, setting boundaries, and trusting your instincts.";
+  const ctaText = handbook?.ctaText || "Read the Safety Handbook";
   const ctaHref = handbook?.ctaHref || "#community";
 
   return (
-    <section id="handbook" aria-labelledby="handbook-title" className="scroll-mt-20 px-4 py-6 sm:py-10 lg:py-16 sm:px-6">
-      <div ref={ref} className="mx-auto grid max-w-6xl gap-5 lg:grid-cols-5">
-        <m.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={visible ? { opacity: 1, y: 0 } : undefined}
-          transition={{ duration: 0.9, ease: EASE }}
-          className="relative overflow-hidden rounded-card bg-brand-gradient p-8 text-white shadow-glow sm:p-10 lg:col-span-3"
-        >
-          <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/10" aria-hidden />
-          <div className="pointer-events-none absolute -bottom-20 right-24 h-40 w-40 rounded-full bg-white/10" aria-hidden />
-          <Image src="/illustrations/handbook.svg" alt="" width={240} height={180} unoptimized className="pointer-events-none absolute -right-4 bottom-4 hidden w-56 drop-shadow-xl sm:block lg:w-48 xl:w-60" />
-          <BookHeart className="h-10 w-10" aria-hidden />
-          <h2 id="handbook-title" className="mt-5 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h2>
-          <p className="mt-3 max-w-md text-white/90 sm:max-w-[55%]">
-            {description}
-          </p>
-          <MagneticButton href={ctaHref} variant="white" className="mt-7">
-            {ctaText} <ArrowRight className="h-4 w-4" aria-hidden />
-          </MagneticButton>
-        </m.div>
-        <m.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={visible ? { opacity: 1, y: 0 } : undefined}
-          transition={{ duration: 0.9, ease: EASE, delay: 0.1 }}
-          className="lg:col-span-2"
-        >
-          <EmergencyNotice />
-        </m.div>
+    <section id="handbook" aria-labelledby="handbook-title" className="scroll-mt-20">
+      <div className={`${container} grid gap-6 py-10 lg:grid-cols-[minmax(0,1fr)_312px] lg:items-start`}>
+        <div className="flex flex-col gap-6 rounded-3xl bg-v-soft p-6 md:min-h-64 md:flex-row md:items-center">
+          <div className="relative h-[180px] w-full shrink-0 overflow-hidden rounded-2xl md:h-52 md:w-52 lg:w-56">
+            <Image src="/design/handbook.jpg" alt="An open handbook surrounded by flowers" fill sizes="(min-width: 768px) 224px, 100vw" className="object-cover" />
+          </div>
+          <div className="flex flex-col">
+            <p className={eyebrow}>Your guide to good connections</p>
+            <h2 id="handbook-title" className="mt-4 font-serif text-[30px] font-medium capitalize leading-8 text-v-ink md:text-[32px] md:leading-[37px]">
+              {!title.includes(brand.name) && <>The {brand.name}<br /></>}
+              {title}
+            </h2>
+            <p className="my-4 text-xs leading-[19px] text-v-muted">{description}</p>
+            <ArrowLink href={ctaHref} className="text-xs text-v-pink">{ctaText}</ArrowLink>
+          </div>
+        </div>
+        <EmergencyNotice />
       </div>
     </section>
   );

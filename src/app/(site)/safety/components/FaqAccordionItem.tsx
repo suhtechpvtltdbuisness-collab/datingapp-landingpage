@@ -1,6 +1,6 @@
 "use client";
 import { AnimatePresence, m } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import type { Faq } from "../data/faqs";
 import { EASE } from "../theme";
 
@@ -13,24 +13,19 @@ interface Props {
 export default function FaqAccordionItem({ faq, open, onToggle }: Props) {
   const panelId = `faq-panel-${faq.id}`;
   const btnId = `faq-btn-${faq.id}`;
+  const Icon = open ? Minus : Plus;
   return (
-    <m.li layout transition={{ duration: 0.5, ease: EASE }} className="overflow-hidden rounded-card bg-white shadow-card">
+    <m.li layout transition={{ duration: 0.5, ease: EASE }} className="overflow-hidden rounded-2xl border border-v-line bg-v-card">
       <h3>
         <button
           id={btnId}
           aria-expanded={open}
           aria-controls={panelId}
           onClick={onToggle}
-          className="flex w-full items-center justify-between gap-4 rounded-card px-6 py-5 text-left font-display font-semibold text-brand-ink focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-brand-purple/30"
+          className="flex min-h-[63px] w-full items-center justify-between gap-4 rounded-2xl px-6 py-5 text-left text-sm font-medium leading-5 text-v-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-v-pink"
         >
           {faq.question}
-          <m.span
-            animate={{ rotate: open ? 180 : 0 }}
-            transition={{ duration: 0.5, ease: EASE }}
-            className={`grid h-8 w-8 shrink-0 place-items-center rounded-full ${open ? "bg-brand-gradient text-white" : "bg-brand-gradient-soft text-brand-magenta"}`}
-          >
-            <ChevronDown className="h-4 w-4" aria-hidden />
-          </m.span>
+          <Icon className="h-3.5 w-3.5 shrink-0 text-v-pink" aria-hidden />
         </button>
       </h3>
       <AnimatePresence initial={false}>
@@ -44,7 +39,7 @@ export default function FaqAccordionItem({ faq, open, onToggle }: Props) {
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.5, ease: EASE }}
           >
-            <p className="px-6 pb-6 leading-relaxed text-brand-ink-soft">{faq.answer}</p>
+            <p className="px-6 pb-[26px] pt-0.5 text-xs leading-[19px] text-v-muted">{faq.answer}</p>
           </m.div>
         )}
       </AnimatePresence>

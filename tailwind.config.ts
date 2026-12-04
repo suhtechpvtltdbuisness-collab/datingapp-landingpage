@@ -23,6 +23,9 @@ const config: Config = {
           night: "var(--brand-night)",
         },
         admin: adminTheme.colors,
+        v: Object.fromEntries(
+          ["bg", "soft", "card", "line", "ink", "muted", "pink", "on-pink"].map((k) => [k, `var(--v-${k})`]),
+        ),
       },
       backgroundImage: {
         "brand-gradient": "var(--brand-gradient)",
@@ -38,6 +41,7 @@ const config: Config = {
         ...prefixed(adminTheme.boxShadow),
       },
       fontFamily: {
+        serif: ["var(--font-serif)", "Georgia", "serif"],
         display: ["var(--font-display)", "system-ui", "sans-serif"],
         sans: ["var(--font-body)", "system-ui", "sans-serif"],
         brand: ["var(--font-brand)", "Georgia", "serif"],

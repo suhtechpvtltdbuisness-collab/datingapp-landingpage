@@ -14,7 +14,7 @@ export default function ReportProblemPage() {
   return (
     <>
       <SafetyNav />
-      <main className="pt-16">
+      <main className="bg-brand-bg text-brand-ink">
         <ReportProblemSection />
       </main>
       <SafetyFooter />

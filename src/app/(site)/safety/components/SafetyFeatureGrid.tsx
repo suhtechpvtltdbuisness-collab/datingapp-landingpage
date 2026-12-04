@@ -1,19 +1,22 @@
-"use client";
 import SafetyFeatureCard from "./SafetyFeatureCard";
-import SectionHeading from "./SectionHeading";
+import { container, eyebrow, heading } from "./ui";
 import { features as defaultFeatures, type Feature } from "../data/features";
-import { useScrollReveal } from "../hooks/useScrollReveal";
 
 export default function SafetyFeatureGrid({ features = defaultFeatures }: { features?: Feature[] }) {
-  const { ref, visible } = useScrollReveal<HTMLDivElement>();
   const list = features && features.length > 0 ? features : defaultFeatures;
   return (
-    <section id="features" className="scroll-mt-20 px-4 py-10 sm:py-14 lg:py-20 sm:px-6">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeading eyebrow="Built in" title="Safety tools in every swipe" subtitle="Everything below is free and built into the app. No upgrade needed to feel safe." />
-        <div ref={ref} className="mt-7 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 lg:grid-cols-4">
-          {list.map((f, i) => (
-            <SafetyFeatureCard key={f.id} feature={f} index={i} visible={visible} />
+    <section id="features" aria-labelledby="features-title" className="scroll-mt-20">
+      <div className={`${container} pb-10 pt-12 md:pt-14 lg:pb-[46px] lg:pt-16`}>
+        <p className={eyebrow}>Built in. Not bolted on.</p>
+        <div className="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <h2 id="features-title" className={heading}>Safety Tools in Every Swipe</h2>
+          <p className="text-[13px] leading-5 text-v-muted lg:w-[360px] lg:pb-1">
+            Everything you need to date with confidence.<br />Every safety tool stays free. No upgrade needed.
+          </p>
+        </div>
+        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:mt-[34px] lg:grid-cols-4">
+          {list.map((f) => (
+            <SafetyFeatureCard key={f.id} feature={f} />
           ))}
         </div>
       </div>

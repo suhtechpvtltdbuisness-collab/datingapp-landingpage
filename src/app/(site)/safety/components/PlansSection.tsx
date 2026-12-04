@@ -1,14 +1,9 @@
-"use client";
-import { useState } from "react";
-import { m, LayoutGroup } from "framer-motion";
-import { Check, ShieldCheck, ArrowRight } from "lucide-react";
-import SectionHeading from "./SectionHeading";
-import PlanOption from "./PlanOption";
-import MagneticButton from "./MagneticButton";
-import { storeLinks } from "@/lib/company";
+import { Check } from "lucide-react";
+import { titleCase } from "../titleCase";
+import PlanCard from "./PlanCard";
+import { container, eyebrow as eyebrowStyle, heading } from "./ui";
 import { plans as fallbackPlans, perks as fallbackPerks, defaultPlanId, type Plan } from "../data/plans";
-import { useScrollReveal } from "../hooks/useScrollReveal";
-import { EASE, brand } from "../theme";
+import { brand } from "../theme";
 import type { SitePlansHeader } from "@/lib/siteContent";
 
 interface Props {
@@ -17,99 +12,50 @@ interface Props {
 }
 
 export default function PlansSection({ plansHeader, plans: initialPlans }: Props) {
-  const currentPlans = initialPlans && initialPlans.length > 0 ? initialPlans : fallbackPlans;
-  const initialSelectedId =
-    currentPlans.find((p) => p.badge?.toLowerCase().includes("best") || p.id === defaultPlanId)?.id ||
-    currentPlans[0]?.id;
-  const [selectedId, setSelectedId] = useState(initialSelectedId);
-  const selected = currentPlans.find((p) => p.id === selectedId) ?? currentPlans[0];
-  const { ref, visible } = useScrollReveal<HTMLDivElement>();
-
-  const activePerks =
-    plansHeader?.perks && plansHeader.perks.length > 0
-      ? plansHeader.perks
-      : fallbackPerks;
-
-  const eyebrow = plansHeader?.eyebrow || `${brand.name} Premium`;
-  const title = plansHeader?.title || "Want a little extra?";
-  const subtitle =
-    plansHeader?.subtitle ||
-    "Premium adds a few perks on top. Every safety tool on this page stays free for everyone, whether you subscribe or not.";
-  const safetyNoteTitle =
-    plansHeader?.safetyNoteTitle || "Safety is never a paid feature";
-  const safetyNoteDesc =
-    plansHeader?.safetyNoteDesc ||
-    "Verification, blocking, reporting and image blur are free on every account.";
+  const list = initialPlans && initialPlans.length > 0 ? initialPlans : fallbackPlans;
+  // Shortest (highest weekly price) first, best value last, as designed.
+  const plans = [...list].sort((a, b) => b.pricePerWeek - a.pricePerWeek);
+  const best = plans.find((p) => p.badge?.toLowerCase().includes("best") || p.id === defaultPlanId) ?? plans.at(-1);
+  const perks = plansHeader?.perks?.length ? plansHeader.perks : fallbackPerks;
 
   return (
-    <section id="plans" aria-labelledby="plans-title" className="scroll-mt-20 px-4 py-10 sm:py-14 lg:py-20 sm:px-6">
-      <div className="mx-auto grid max-w-6xl gap-8 sm:gap-10 lg:gap-12 lg:grid-cols-2 lg:items-start">
-        <div>
-          <SectionHeading
-            id="plans-title"
-            eyebrow={eyebrow}
-            title={title}
-            subtitle={subtitle}
-          />
-          <ul className="mt-6 space-y-3 sm:mt-8">
-            {activePerks.map((perk) => (
-              <li key={perk.title} className="flex items-start gap-3 rounded-card bg-white p-5 shadow-card">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-gradient text-white">
-                  <Check className="h-4 w-4" aria-hidden />
-                </span>
-                <span>
-                  <span className="block font-display font-semibold text-brand-ink">{perk.title}</span>
-                  <span className="text-sm text-brand-ink-soft">{perk.description}</span>
-                </span>
-              </li>
+    <section id="plans" aria-labelledby="plans-title" className="scroll-mt-20 bg-v-soft">
+      <div className={`${container} py-14 lg:pb-[72px] lg:pt-16`}>
+        <p className={eyebrowStyle}>{plansHeader?.eyebrow || `${brand.name} Premium`}</p>
+        <h2 id="plans-title" className={`mt-5 ${heading}`}>{titleCase(plansHeader?.title || "Want a little extra?")}</h2>
+        <p className="mt-4 text-sm leading-[22px] text-v-muted">
+          {plansHeader?.subtitle || "A little more possibility. The same commitment to your safety."}
+        </p>
+
+        <div className="mt-8 grid gap-8 lg:mt-5 lg:grid-cols-[312px_minmax(0,1fr)]">
+          <div className="lg:pt-0">
+            <ul>
+              {perks.map((perk) => (
+                <li key={perk.title} className="flex h-[38px] items-center gap-2.5 text-xs font-medium capitalize text-v-ink" title={perk.description}>
+                  <Check className="h-3 w-3 shrink-0 stroke-[3] text-v-pink" aria-hidden />
+                  {perk.title}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-2 rounded-2xl bg-v-card p-4">
+              <p className="text-xs font-bold text-v-pink">{plansHeader?.safetyNoteTitle || "Safety is never a paid feature."}</p>
+              <p className="mt-3 text-[11px] leading-[17px] text-v-muted">
+                {plansHeader?.safetyNoteDesc || "Verification, blocking, reporting and image blur are free on every account."}
+              </p>
+            </div>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {plans.map((plan) => (
+              <PlanCard key={plan.id} plan={plan} best={plan.id === best?.id} allPlans={list} />
             ))}
-            <li className="flex items-start gap-3 rounded-card border border-brand-magenta/15 p-5">
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-gradient-soft text-brand-magenta">
-                <ShieldCheck className="h-4 w-4" aria-hidden />
-              </span>
-              <span className="text-sm text-brand-ink-soft">
-                <span className="block font-display font-semibold text-brand-ink">{safetyNoteTitle}</span>
-                {safetyNoteDesc}
-              </span>
-            </li>
-          </ul>
+          </div>
         </div>
 
-        <m.div
-          ref={ref}
-          initial={{ opacity: 0, y: 24 }}
-          animate={visible ? { opacity: 1, y: 0 } : undefined}
-          transition={{ duration: 0.9, ease: EASE }}
-        >
-          <fieldset>
-            <legend className="mb-4 font-display text-xl font-bold text-brand-ink">Select your plan</legend>
-            <LayoutGroup>
-              <div className="relative isolate space-y-4">
-                {currentPlans.map((plan) => (
-                  <PlanOption
-                    key={plan.id}
-                    plan={plan}
-                    selected={plan.id === selectedId}
-                    onSelect={() => setSelectedId(plan.id)}
-                    allPlans={currentPlans}
-                  />
-                ))}
-              </div>
-            </LayoutGroup>
-          </fieldset>
-          <MagneticButton
-            href={storeLinks.googlePlay ?? "#download"}
-            analytics={{ name: "premium_click", params: { placement: "plans_section", plan: selected?.label } }}
-            className="mt-6 w-full"
-          >
-            Get {selected?.label || "Plan"} in the app <ArrowRight className="h-4 w-4" aria-hidden />
-          </MagneticButton>
-          <p className="mt-4 text-center text-sm leading-relaxed text-brand-ink-soft">
-            Subscribe inside the {brand.name} app. Prices in INR, shown per week. Recurring billing, cancel anytime. By subscribing, you agree to our{" "}
-            <a href="/terms" className="font-semibold text-brand-magenta underline-offset-2 hover:underline">Terms of Service</a> and{" "}
-            <a href="/privacy" className="font-semibold text-brand-magenta underline-offset-2 hover:underline">Privacy Policy</a>.
-          </p>
-        </m.div>
+        <p className="mt-8 text-[11px] leading-[17px] text-v-muted">
+          Subscribe inside the {brand.name} app. Prices in INR, shown per week. Recurring billing; cancel anytime.{" "}
+          <a href="/terms" className="hover:text-v-pink hover:underline">Terms of Service</a> and{" "}
+          <a href="/privacy" className="hover:text-v-pink hover:underline">Privacy Policy</a> apply.
+        </p>
       </div>
     </section>
   );
